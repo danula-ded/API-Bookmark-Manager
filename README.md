@@ -1,6 +1,6 @@
-# API Bookmark Manager (Express + MongoDB)
-
 Express API for bookmarks with metadata parsing, tagging, search, and URL shortener.
+
+# API Bookmark Manager (Express + MongoDB)
 
 ## Run with Docker
 
@@ -9,8 +9,8 @@ Express API for bookmarks with metadata parsing, tagging, search, and URL shorte
 2. Start stack (API + MongoDB + Mongo Express UI):
    - `docker compose up --build`
 3. Services:
-   - API: http://localhost:4000
    - Health: http://localhost:4000/api/health
+   - API: http://localhost:4000
    - Swagger UI: http://localhost:4000/api/docs
    - Mongo Express (UI): http://localhost:8081
 

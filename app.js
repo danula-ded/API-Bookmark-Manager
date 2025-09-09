@@ -27,8 +27,8 @@ app.use(cookieParser());
 
 // Rate limiting (generic)
 const limiter = rateLimit({
-  windowMs: Number(process.env.RATE_LIMIT_WINDOW_MS || 60_000),
-  max: Number(process.env.RATE_LIMIT_MAX || 100),
+    windowMs: Number(process.env.RATE_LIMIT_WINDOW_MS || 60_000),
+    max: Number(process.env.RATE_LIMIT_MAX || 100),
 });
 app.use(limiter);
 
@@ -47,8 +47,10 @@ app.use(errorHandler);
 
 export default app;
 
-// Start HTTP server when executed directly
-const port = process.env.PORT || 4000;
-app.listen(port, () => {
-  console.log(`Server running on http://0.0.0.0:${port}`);
-});
+// Start HTTP server unless running tests
+if (process.env.NODE_ENV !== 'test') {
+    const port = process.env.PORT || 4000;
+    app.listen(port, () => {
+        console.log(`Server running on http://0.0.0.0:${port}`);
+    });
+}

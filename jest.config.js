@@ -10,5 +10,8 @@ export default {
     'models/**/*.js',
     'routes/**/*.js',
     'app.js',
+    'config/**/*.js',
   ],
+  testMatch: ['**/tests/**/*.test.js'],
+  transform: {},
 };

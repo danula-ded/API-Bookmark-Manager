@@ -4,6 +4,10 @@ export const notFound = (req, res, next) => {
 };
 
 export const errorHandler = (err, req, res, next) => {
+  // Malformed JSON from express.json()
+  if (err?.type === 'entity.parse.failed') {
+    return res.status(400).json({ message: 'Invalid JSON payload' });
+  }
   const statusCode = res.statusCode !== 200 ? res.statusCode : 500;
   const isProd = process.env.NODE_ENV === 'production';
   res.status(statusCode).json({

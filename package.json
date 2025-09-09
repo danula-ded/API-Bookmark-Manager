@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "node --watch app.js",
     "start": "node app.js",
-    "test": "jest --runInBand",
+    "test": "cross-env NODE_ENV=test NODE_OPTIONS=--experimental-vm-modules jest --runInBand",
+    "test:coverage": "cross-env NODE_ENV=test NODE_OPTIONS=--experimental-vm-modules jest --coverage --runInBand",
     "lint": "eslint .",
     "format": "prettier --write .",
     "docs": "node ./scripts/build-swagger.js"
@@ -34,6 +35,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.35.0",
+    "cross-env": "^7.0.3",
     "eslint": "^9.35.0",
     "eslint-plugin-import": "^2.32.0",
     "prettier": "^3.3.3",

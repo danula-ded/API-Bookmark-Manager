@@ -22,6 +22,14 @@ router.use(authRequired);
  *                   type: array
  *                   items:
  *                     $ref: '#/components/schemas/TagCount'
+ *             examples:
+ *               sample:
+ *                 value:
+ *                   tags:
+ *                     - tag: javascript
+ *                       count: 3
+ *                     - tag: tutorial
+ *                       count: 2
  *       401:
  *         $ref: '#/components/responses/UnauthorizedError'
  */

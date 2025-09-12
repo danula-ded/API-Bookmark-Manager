@@ -33,6 +33,18 @@ const router = Router();
  *           application/json:
  *             schema:
  *               $ref: '#/components/schemas/ShortLink'
+ *             examples:
+ *               sample:
+ *                 value:
+ *                   _id: 665fb9a4c7b0e01cbd6f0f30
+ *                   shortCode: abc123X
+ *                   originalUrl: https://example.com
+ *                   bookmarkId: null
+ *                   userId: 665fb9a4c7b0e01cbd6f0f10
+ *                   clicks: 0
+ *                   clickHistory: []
+ *                   createdAt: 2025-09-12T10:00:00.000Z
+ *                   updatedAt: 2025-09-12T10:00:00.000Z
  *       400:
  *         $ref: '#/components/responses/ValidationError'
  *       401:
@@ -67,6 +79,18 @@ router.post(
  *                   type: array
  *                   items:
  *                     $ref: '#/components/schemas/ShortLink'
+ *             examples:
+ *               sample:
+ *                 value:
+ *                   items:
+ *                     - _id: 665fb9a4c7b0e01cbd6f0f30
+ *                       shortCode: abc123X
+ *                       originalUrl: https://example.com
+ *                       userId: 665fb9a4c7b0e01cbd6f0f10
+ *                       clicks: 0
+ *                       clickHistory: []
+ *                       createdAt: 2025-09-12T10:00:00.000Z
+ *                       updatedAt: 2025-09-12T10:00:00.000Z
  *       401:
  *         $ref: '#/components/responses/UnauthorizedError'
  */
@@ -89,6 +113,19 @@ router.get('/urls', authRequired, myUrls);
  *           application/json:
  *             schema:
  *               $ref: '#/components/schemas/ShortLink'
+ *             examples:
+ *               sample:
+ *                 value:
+ *                   _id: 665fb9a4c7b0e01cbd6f0f30
+ *                   shortCode: abc123X
+ *                   originalUrl: https://example.com
+ *                   clicks: 1
+ *                   clickHistory:
+ *                     - timestamp: 2025-09-12T10:05:00.000Z
+ *                       ipAddress: 127.0.0.1
+ *                       userAgent: Mozilla/5.0
+ *                   createdAt: 2025-09-12T10:00:00.000Z
+ *                   updatedAt: 2025-09-12T10:05:00.000Z
  *       400:
  *         $ref: '#/components/responses/ValidationError'
  *       404:

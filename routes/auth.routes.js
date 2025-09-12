@@ -31,6 +31,14 @@ const router = Router();
  *           application/json:
  *             schema:
  *               $ref: '#/components/schemas/AuthTokenResponse'
+ *             examples:
+ *               sample:
+ *                 value:
+ *                   token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+ *                   user:
+ *                     id: 665fb9a4c7b0e01cbd6f0f10
+ *                     email: user@example.com
+ *                     name: User
  *       400:
  *         $ref: '#/components/responses/ValidationError'
  *       409:
@@ -72,6 +80,14 @@ router.post(
  *           application/json:
  *             schema:
  *               $ref: '#/components/schemas/AuthTokenResponse'
+ *             examples:
+ *               sample:
+ *                 value:
+ *                   token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+ *                   user:
+ *                     id: 665fb9a4c7b0e01cbd6f0f10
+ *                     email: user@example.com
+ *                     name: User
  *       400:
  *         $ref: '#/components/responses/ValidationError'
  *       401:
@@ -105,6 +121,13 @@ router.post(
  *               properties:
  *                 user:
  *                   $ref: '#/components/schemas/User'
+ *             examples:
+ *               sample:
+ *                 value:
+ *                   user:
+ *                     id: 665fb9a4c7b0e01cbd6f0f10
+ *                     email: test@example.com
+ *                     name: Test User
  *       401:
  *         $ref: '#/components/responses/UnauthorizedError'
  */

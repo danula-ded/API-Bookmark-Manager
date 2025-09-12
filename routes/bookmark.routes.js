@@ -43,6 +43,23 @@ router.use(authRequired);
  *           application/json:
  *             schema:
  *               $ref: '#/components/schemas/Pagination'
+ *             examples:
+ *               sample:
+ *                 value:
+ *                   items:
+ *                     - _id: 665fb9a4c7b0e01cbd6f0f20
+ *                       url: https://example1.com
+ *                       title: Example 1
+ *                       description: A test bookmark
+ *                       tags: [test]
+ *                       userId: 665fb9a4c7b0e01cbd6f0f10
+ *                       isFavorite: true
+ *                       meta: { ogTitle: '', ogDescription: '', ogImage: '' }
+ *                       createdAt: 2025-09-12T10:00:00.000Z
+ *                       updatedAt: 2025-09-12T10:00:00.000Z
+ *                   total: 1
+ *                   page: 1
+ *                   pages: 1
  *       401:
  *         $ref: '#/components/responses/UnauthorizedError'
  */
@@ -77,6 +94,20 @@ router.get(
  *                   type: array
  *                   items:
  *                     $ref: '#/components/schemas/Bookmark'
+ *             examples:
+ *               sample:
+ *                 value:
+ *                   items:
+ *                     - _id: 665fb9a4c7b0e01cbd6f0f21
+ *                       url: https://python.com
+ *                       title: Python Tutorial
+ *                       description: Learn Python programming
+ *                       tags: [programming, python]
+ *                       userId: 665fb9a4c7b0e01cbd6f0f10
+ *                       isFavorite: false
+ *                       meta: { ogTitle: '', ogDescription: '', ogImage: '' }
+ *                       createdAt: 2025-09-12T10:00:00.000Z
+ *                       updatedAt: 2025-09-12T10:00:00.000Z
  *       401:
  *         $ref: '#/components/responses/UnauthorizedError'
  */
@@ -100,6 +131,19 @@ router.get('/search', query('q').optional().isString(), validate, search);
  *           application/json:
  *             schema:
  *               $ref: '#/components/schemas/Bookmark'
+ *             examples:
+ *               sample:
+ *                 value:
+ *                   _id: 665fb9a4c7b0e01cbd6f0f21
+ *                   url: https://example.com
+ *                   title: Test Bookmark
+ *                   description: ''
+ *                   tags: []
+ *                   userId: 665fb9a4c7b0e01cbd6f0f10
+ *                   isFavorite: false
+ *                   meta: { ogTitle: '', ogDescription: '', ogImage: '' }
+ *                   createdAt: 2025-09-12T10:00:00.000Z
+ *                   updatedAt: 2025-09-12T10:00:00.000Z
  *       400:
  *         $ref: '#/components/responses/ValidationError'
  *       404:
@@ -128,6 +172,19 @@ router.get('/:id', param('id').isMongoId(), validate, getOne);
  *           application/json:
  *             schema:
  *               $ref: '#/components/schemas/Bookmark'
+ *             examples:
+ *               sample:
+ *                 value:
+ *                   _id: 665fb9a4c7b0e01cbd6f0f22
+ *                   url: https://example.com
+ *                   title: Example Site
+ *                   description: A test bookmark
+ *                   tags: [test, example]
+ *                   userId: 665fb9a4c7b0e01cbd6f0f10
+ *                   isFavorite: false
+ *                   meta: { ogTitle: '', ogDescription: '', ogImage: '' }
+ *                   createdAt: 2025-09-12T10:00:00.000Z
+ *                   updatedAt: 2025-09-12T10:00:00.000Z
  *       400:
  *         $ref: '#/components/responses/ValidationError'
  *       401:
@@ -168,6 +225,19 @@ router.post(
  *           application/json:
  *             schema:
  *               $ref: '#/components/schemas/Bookmark'
+ *             examples:
+ *               sample:
+ *                 value:
+ *                   _id: 665fb9a4c7b0e01cbd6f0f21
+ *                   url: https://example.com
+ *                   title: Updated Title
+ *                   description: Updated description
+ *                   tags: [updated]
+ *                   userId: 665fb9a4c7b0e01cbd6f0f10
+ *                   isFavorite: true
+ *                   meta: { ogTitle: '', ogDescription: '', ogImage: '' }
+ *                   createdAt: 2025-09-12T10:00:00.000Z
+ *                   updatedAt: 2025-09-12T10:05:00.000Z
  *       400:
  *         $ref: '#/components/responses/ValidationError'
  *       404:

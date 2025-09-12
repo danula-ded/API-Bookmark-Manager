@@ -14,9 +14,29 @@ const router = Router();
  *     summary: Create a short URL
  *     requestBody:
  *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/ShortenCreateRequest'
+ *           examples:
+ *             basic:
+ *               value:
+ *                 url: https://example.com
+ *             withExpiration:
+ *               value:
+ *                 url: https://example.com
+ *                 expiresAt: 2025-12-31T23:59:59.000Z
  *     responses:
  *       201:
  *         description: Created
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ShortLink'
+ *       400:
+ *         $ref: '#/components/responses/ValidationError'
+ *       401:
+ *         $ref: '#/components/responses/UnauthorizedError'
  */
 
 router.post(
@@ -38,6 +58,17 @@ router.post(
  *     responses:
  *       200:
  *         description: OK
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 items:
+ *                   type: array
+ *                   items:
+ *                     $ref: '#/components/schemas/ShortLink'
+ *       401:
+ *         $ref: '#/components/responses/UnauthorizedError'
  */
 router.get('/urls', authRequired, myUrls);
 /**
@@ -50,9 +81,20 @@ router.get('/urls', authRequired, myUrls);
  *       - in: path
  *         name: id
  *         required: true
+ *         schema: { type: string }
  *     responses:
  *       200:
  *         description: OK
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ShortLink'
+ *       400:
+ *         $ref: '#/components/responses/ValidationError'
+ *       404:
+ *         $ref: '#/components/responses/NotFoundError'
+ *       401:
+ *         $ref: '#/components/responses/UnauthorizedError'
  */
 router.get('/urls/:id/stats', authRequired, param('id').isMongoId(), validate, stats);
 
@@ -67,9 +109,14 @@ router.get('/urls/:id/stats', authRequired, param('id').isMongoId(), validate, s
  *       - in: path
  *         name: shortCode
  *         required: true
+ *         schema: { type: string }
  *     responses:
  *       302:
  *         description: Found
+ *       404:
+ *         description: Not Found
+ *       410:
+ *         description: Link expired
  */
 router.get('/s/:shortCode', param('shortCode').isString(), validate, redirect);
 
